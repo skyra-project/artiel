@@ -29950,5 +29950,23 @@
 		"alt": "We've all chipped in to buy the retiring committee chair a gold-plated cesium atom.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3330,
+		"date": 1795780800000,
+		"title": "Tiny Squirrels",
+		"image": "https://imgs.xkcd.com/comics/tiny_squirrels.png",
+		"alt": "It's actually an open question why squirrels are so rare. Some theories of the vacuum suggest there should be enormous numbers of them at every point in empty space; it's hard to get the equations to cancel out and produce the observed small number.",
+		"transcript": null,
+		"news": null
+	},
+	{
+		"id": 3331,
+		"date": 1796040000000,
+		"title": "Home Advice",
+		"image": "https://imgs.xkcd.com/comics/home_advice.png",
+		"alt": "'Hi, I can recommend the sprinkler model I used when I had that same problem with a wooden crate in my basement.'",
+		"transcript": null,
+		"news": null
 	}
 ]
