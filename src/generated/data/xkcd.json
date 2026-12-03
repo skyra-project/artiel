@@ -29968,5 +29968,14 @@
 		"alt": "'Hi, I can recommend the sprinkler model I used when I had that same problem with a wooden crate in my basement.'",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3332,
+		"date": 1796212800000,
+		"title": "Dark Water",
+		"image": "https://imgs.xkcd.com/comics/dark_water.png",
+		"alt": "The universe is darker than your body is wet, and the universe contains more dark matter than water, but the fraction of the universe that's water is much larger than the fraction of your body that's dark matter.",
+		"transcript": null,
+		"news": null
 	}
 ]
