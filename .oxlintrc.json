@@ -1,0 +1,43 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"extends": [
+		"./node_modules/eslint-config-neon/oxlint-configs/common.json",
+		"./node_modules/eslint-config-neon/oxlint-configs/module.json",
+		"./node_modules/eslint-config-neon/oxlint-configs/no-deprecated.json",
+		"./node_modules/eslint-config-neon/oxlint-configs/node.json",
+		"./node_modules/eslint-config-neon/oxlint-configs/prettier.json",
+		"./node_modules/eslint-config-neon/oxlint-configs/typescript.json"
+	],
+	"categories": {
+		"correctness": "off"
+	},
+	"options": {
+		"typeAware": true
+	},
+	"rules": {
+		"id-length": ["off", { "checkGeneric": false, "exceptions": ["_"] }],
+		"@typescript-eslint/consistent-type-imports": ["off", { "prefer": "type-imports", "disallowTypeAnnotations": false }],
+		// Off until the code they flag is fixed:
+		"@typescript-eslint/method-signature-style": "off",
+		"@typescript-eslint/no-use-before-define": "off",
+		"@typescript-eslint/prefer-regexp-exec": "off",
+		"@typescript-eslint/promise-function-async": "off",
+		"@typescript-eslint/switch-exhaustiveness-check": "off",
+		"no-labels": "off",
+		"no-param-reassign": "off",
+		"no-restricted-globals": "off",
+		"no-unsafe-optional-chaining": "off",
+		"node/callback-return": "off",
+		"prefer-named-capture-group": "off",
+		"promise/prefer-await-to-callbacks": "off",
+		"sort-vars": "off",
+		"unicorn/new-for-builtins": "off",
+		"unicorn/no-zero-fractions": "off",
+		"unicorn/numeric-separators-style": "off",
+		"unicorn/prefer-math-trunc": "off",
+		"unicorn/prefer-node-protocol": "off",
+		"unicorn/relative-url-style": ["off", "never"],
+		"unicorn/text-encoding-identifier-case": "off"
+	},
+	"ignorePatterns": [".yarn/**", "**/dist/**", "**/coverage/**"]
+}
