@@ -1,8 +1,8 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { ActionRowBuilder, ModalBuilder, TextInputBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { TextInputStyle } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 const Root = LanguageKeys.Commands.Pop;
 

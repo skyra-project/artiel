@@ -1,5 +1,3 @@
-import { BrandingColors } from '#lib/common/constants';
-import { getArticle, getArticleLineOptionEmoji, getArticleLineOptionName, getFormulaImageURL, type WhatIf } from '#lib/utilities/what-if';
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
@@ -10,6 +8,8 @@ import {
 } from '@discordjs/builders';
 import { InteractionHandler, type Interactions, type MessageResponseOptions } from '@skyra/http-framework';
 import { ButtonStyle, MessageFlags } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
+import { getArticle, getArticleLineOptionEmoji, getArticleLineOptionName, getFormulaImageURL, type WhatIf } from '#lib/utilities/what-if';
 
 export class UserHandler extends InteractionHandler {
 	public async run(

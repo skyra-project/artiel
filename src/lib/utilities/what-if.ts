@@ -1,10 +1,10 @@
-import { PathSrc } from '#lib/common/constants';
+import { readFile } from 'node:fs/promises';
 import { cutText } from '@sapphire/utilities';
 import { container } from '@skyra/http-framework';
 import { Json, safeFetch } from '@skyra/safe-fetch';
 import type { APIApplicationCommandOptionChoice } from 'discord-api-types/v10';
 import MiniSearch from 'minisearch';
-import { readFile } from 'node:fs/promises';
+import { PathSrc } from '#lib/common/constants';
 
 const engine = new MiniSearch<{ id: number; title: string; questions: string; lines: string }>({
 	fields: ['title', 'questions', 'lines'],

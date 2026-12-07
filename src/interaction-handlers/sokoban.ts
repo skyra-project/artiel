@@ -1,3 +1,7 @@
+import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
+import { InteractionHandler } from '@skyra/http-framework';
+import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { ButtonStyle, MessageFlags, type APIButtonComponentWithCustomId } from 'discord-api-types/v10';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import {
 	buildGameControls,
@@ -6,10 +10,6 @@ import {
 	Direction,
 	encodeResolvableLevel
 } from '#lib/utilities/sokoban';
-import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
-import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
-import { ButtonStyle, MessageFlags, type APIButtonComponentWithCustomId } from 'discord-api-types/v10';
 
 const Root = LanguageKeys.Commands.Sokoban;
 

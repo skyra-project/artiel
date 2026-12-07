@@ -1,7 +1,7 @@
-import { PathAssets } from '#lib/common/constants';
-import { loadFont } from 'canvas-constructor/napi-rs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'url';
+import { loadFont } from 'canvas-constructor/napi-rs';
+import { PathAssets } from '#lib/common/constants';
 
 const folder = fileURLToPath(new URL('./fonts/', PathAssets));
 
