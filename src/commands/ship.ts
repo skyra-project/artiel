@@ -2,27 +2,24 @@ import { bold } from '@discordjs/builders';
 import type { RawFile } from '@discordjs/rest';
 import { Result, err, ok } from '@sapphire/result';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey, resolveUserKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { isAbortError } from '@skyra/safe-fetch';
 import { Canvas, Image, Path2D, filter, loadImage } from 'canvas-constructor/napi-rs';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getAvatar, getTag } from '#lib/utilities/discord';
 
-const Root = LanguageKeys.Commands.Ship;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription) //
+	applyLocalizedBuilder(builder, 'commands/ship:name', 'commands/ship:description') //
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.PrivateChannel)
-		.addUserOption((builder) => applyLocalizedBuilder(builder, Root.OptionsTarget).setRequired(true))
-		.addUserOption((builder) => applyLocalizedBuilder(builder, Root.OptionsAuthor))
+		.addUserOption((builder) => applyLocalizedBuilder(builder, 'commands/ship:optionsTarget').setRequired(true))
+		.addUserOption((builder) => applyLocalizedBuilder(builder, 'commands/ship:optionsAuthor'))
 		.addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsTheme).addChoices(
-				createSelectMenuChoiceName(Root.ThemeLight, { value: 'light' }),
-				createSelectMenuChoiceName(Root.ThemeDark, { value: 'dark' }),
-				createSelectMenuChoiceName(Root.ThemeTransPride, { value: 'trans-pride' }),
-				createSelectMenuChoiceName(Root.ThemeNonBinaryPride, { value: 'non-binary' })
+			applyLocalizedBuilder(builder, 'commands/ship:optionsTheme').addChoices(
+				createSelectMenuChoiceName('commands/ship:themeLight', { value: 'light' }),
+				createSelectMenuChoiceName('commands/ship:themeDark', { value: 'dark' }),
+				createSelectMenuChoiceName('commands/ship:themeTransPride', { value: 'trans-pride' }),
+				createSelectMenuChoiceName('commands/ship:themeNonBinaryPride', { value: 'non-binary' })
 			)
 		)
 )
@@ -48,7 +45,7 @@ export class UserCommand extends Command {
 	}
 
 	private async handleOk(interaction: Command.ChatInputInteraction, author: APIUser, target: APIUser, avatars: Avatars, theme: Theme) {
-		const response = await interaction.defer();
+		const response = await interaction.defer().unwrap();
 
 		const colors = UserCommand.Themes[theme];
 		const name = this.generateName(author.username, target.username);
@@ -80,22 +77,23 @@ export class UserCommand extends Command {
 		const authorTag = getTag(author);
 		const targetTag = getTag(target);
 		const file = { name: 'ship.png', data: await canvas.pngAsync(), contentType: 'image/png' } satisfies RawFile;
+		const t = getSupportedLanguageT(interaction);
 		return response.update({
 			files: [file],
-			attachments: [{ id: '0', description: resolveKey(interaction, Root.AltText, { author: authorTag, target: targetTag, name }) }],
-			content: resolveKey(interaction, Root.Content, { author: bold(authorTag), target: bold(targetTag), name: bold(name) }),
+			attachments: [{ id: '0', description: t('commands/ship:altText', { author: authorTag, target: targetTag, name }) }],
+			content: t('commands/ship:content', { author: bold(authorTag), target: bold(targetTag), name: bold(name) }),
 			allowed_mentions: { roles: [], users: [] }
 		});
 	}
 
 	private handleErr(interaction: Command.ChatInputInteraction, error: Error) {
 		if (isAbortError(error)) {
-			const content = resolveUserKey(interaction, Root.AbortError);
+			const content = getSupportedUserLanguageT(interaction)('commands/ship:abortError');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		this.container.logger.error('[SHIP]', error);
-		const content = resolveUserKey(interaction, Root.UnknownError);
+		const content = getSupportedUserLanguageT(interaction)('commands/ship:unknownError');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 

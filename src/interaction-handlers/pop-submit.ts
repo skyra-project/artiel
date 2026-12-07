@@ -1,13 +1,10 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
-import { MessageFlags } from 'discord-api-types/v10';
+import { MessageFlags, type ModalSubmitActionRowComponent } from 'discord-api-types/v10';
 import { Colors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getTag } from '#lib/utilities/discord';
 import { popGames } from '#lib/utilities/pop';
-
-const Root = LanguageKeys.Commands.Pop;
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ModalInteraction, parameters: Parameters) {
@@ -24,18 +21,18 @@ export class UserHandler extends InteractionHandler {
 			}
 
 			const embed = new EmbedBuilder(interaction.message?.embeds[0]);
-			embed.setColor(Colors.Red).setTitle(t(Root.TitleLost));
+			embed.setColor(Colors.Red).setTitle(t('commands/pop:titleLost'));
 
 			embed.setDescription(embed.data.description!.replaceAll('||', '').replaceAll('``', ''));
 			return interaction.update({ embeds: [embed.toJSON()], components: [] });
 		}
 
-		if (!popGames.has(gameKey)) return interaction.reply({ content: t(Root.NonexistentGame), flags: MessageFlags.Ephemeral });
+		if (!popGames.has(gameKey)) return interaction.reply({ content: t('commands/pop:nonexistentGame'), flags: MessageFlags.Ephemeral });
 
 		const popGame = popGames.get(gameKey)!;
 		const { response, timer } = popGame;
-		if (interaction.data.components[0].components[0].value !== solution)
-			return interaction.reply({ content: t(Root.WrongSolution), flags: MessageFlags.Ephemeral });
+		if ((interaction.data.components[0] as ModalSubmitActionRowComponent).components[0].value !== solution)
+			return interaction.reply({ content: t('commands/pop:wrongSolution'), flags: MessageFlags.Ephemeral });
 
 		clearTimeout(timer);
 		popGames.delete(gameKey);
@@ -44,12 +41,12 @@ export class UserHandler extends InteractionHandler {
 		const value = getTag(interaction.user);
 		embed
 			.setColor(Colors.Green)
-			.setTitle(t(Root.TitleWinner, { value }))
+			.setTitle(t('commands/pop:titleWinner', { value }))
 			.setDescription(embed.data.description!.replaceAll('||', '').replaceAll('``', ''));
 
 		await response.update({ embeds: [embed.toJSON()], components: [] });
 
-		return interaction.reply({ content: t(Root.TitleWinner, { value }), flags: MessageFlags.Ephemeral });
+		return interaction.reply({ content: t('commands/pop:titleWinner', { value }), flags: MessageFlags.Ephemeral });
 	}
 }
 

@@ -7,7 +7,6 @@ import {
 } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import {
 	buildGameControls,
 	buildSokobanGameFromResolvableLevel,
@@ -17,24 +16,22 @@ import {
 	searchLevels
 } from '#lib/utilities/sokoban';
 
-const Root = LanguageKeys.Commands.Sokoban;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/sokoban:name', 'commands/sokoban:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 )
 export class UserCommand extends Command {
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.PlayLevel) //
-			.addStringOption((builder) => applyLocalizedBuilder(builder, Root.OptionChooseLevel).setAutocomplete(true))
+		applyLocalizedBuilder(builder, 'commands/sokoban:playLevel') //
+			.addStringOption((builder) => applyLocalizedBuilder(builder, 'commands/sokoban:optionChooseLevel').setAutocomplete(true))
 	)
 	public async playLevel(interaction: Command.ChatInputInteraction, options: PlayLevelOptions) {
 		const t = getSupportedUserLanguageT(interaction);
 		const resolvableLevel = getLevel(options.level);
 		if (!resolvableLevel) {
 			return interaction.reply({
-				content: t(LanguageKeys.Commands.Sokoban.InvalidLevel),
+				content: t('commands/sokoban:invalidLevel'),
 				flags: MessageFlags.Ephemeral
 			});
 		}
@@ -49,8 +46,8 @@ export class UserCommand extends Command {
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.CustomLevel) //
-			.addStringOption((builder) => applyLocalizedBuilder(builder, Root.OptionImportCustomLevel).setRequired(true))
+		applyLocalizedBuilder(builder, 'commands/sokoban:customLevel') //
+			.addStringOption((builder) => applyLocalizedBuilder(builder, 'commands/sokoban:optionImportCustomLevel').setRequired(true))
 	)
 	public async customLevel(interaction: Command.ChatInputInteraction, options: CustomLevelOptions) {
 		return this.prepareLevel(interaction, options.import);

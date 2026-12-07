@@ -3,12 +3,11 @@ import { Collection } from '@discordjs/collection';
 import type { RawFile } from '@discordjs/rest';
 import { isNullish, isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand, type AutocompleteInteractionArguments, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, resolveKey, resolveUserKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { Canvas, Image, filter, loadImage } from 'canvas-constructor/napi-rs';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
 import { Fonts } from '#lib/common/constants';
 import { escapeInlineCode } from '#lib/common/escape';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getAvatar } from '#lib/utilities/discord';
 import {
 	getMaximumMemeNameLength,
@@ -25,21 +24,19 @@ import {
 	type HexadecimalColor
 } from '#lib/utilities/meme';
 
-const Root = LanguageKeys.Commands.Meme;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription) //
+	applyLocalizedBuilder(builder, 'commands/meme:name', 'commands/meme:description') //
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 		.addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsName)
+			applyLocalizedBuilder(builder, 'commands/meme:optionsName')
 				.setMinLength(getMinimumMemeNameLength())
 				.setMaxLength(getMaximumMemeNameLength() + 2)
 				.setAutocomplete(true)
 				.setRequired(true)
 		)
-		.addStringOption((builder) => applyLocalizedBuilder(builder, Root.OptionsContent).setMaxLength(512).setRequired(true))
-		.addUserOption((builder) => applyLocalizedBuilder(builder, Root.OptionsTarget))
+		.addStringOption((builder) => applyLocalizedBuilder(builder, 'commands/meme:optionsContent').setMaxLength(512).setRequired(true))
+		.addUserOption((builder) => applyLocalizedBuilder(builder, 'commands/meme:optionsTarget'))
 )
 export class UserCommand extends Command {
 	public override autocompleteRun(interaction: Command.AutocompleteInteraction, options: AutocompleteOptions) {
@@ -50,14 +47,16 @@ export class UserCommand extends Command {
 	public override async chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
 		const entry = getMeme(options.name);
 		if (isNullish(entry)) {
-			const content = resolveUserKey(interaction, Root.NoEntryFound, { value: inlineCode(escapeInlineCode(options.name)) });
+			const content = getSupportedUserLanguageT(interaction)('commands/meme:noEntryFound', {
+				value: inlineCode(escapeInlineCode(options.name))
+			});
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		void increaseUseCount(entry.name);
 
 		const parts = options.content.split('|', entry.boxes.length);
-		const response = await interaction.defer();
+		const response = await interaction.defer().unwrap();
 
 		const image = await loadImage(entry.url);
 		const width = 400;
@@ -274,7 +273,7 @@ export class UserCommand extends Command {
 	}
 
 	private generateAlt(interaction: Command.ChatInputInteraction, entry: Entry, parts: readonly string[]) {
-		return resolveKey(interaction, Root.AltText, {
+		return getSupportedLanguageT(interaction)('commands/meme:altText', {
 			template: entry.name,
 			parts: parts.map((part, index) => `${index + 1}. ${part.trim()}`).join(' | ')
 		});

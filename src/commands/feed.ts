@@ -1,31 +1,29 @@
 import { ActionRowBuilder, bold, ButtonBuilder, EmbedBuilder, userMention } from '@discordjs/builders';
 import { Time } from '@sapphire/duration';
 import { Command, RegisterCommand, type MessageResponseOptions, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { isAbortError, Json, safeTimedFetch, type FetchError } from '@skyra/safe-fetch';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { randomEnum } from '#lib/utilities/utils';
 
-const Root = LanguageKeys.Commands.Feed;
 const FallbackImageUrl = 'https://foodish-api.com/images/burger/burger82.jpg';
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/feed:name', 'commands/feed:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.PrivateChannel)
-		.addUserOption((option) => applyLocalizedBuilder(option, Root.OptionsTarget).setRequired(true))
+		.addUserOption((option) => applyLocalizedBuilder(option, 'commands/feed:optionsTarget').setRequired(true))
 		.addStringOption((option) =>
-			applyLocalizedBuilder(option, Root.OptionsType).addChoices(
-				createSelectMenuChoiceName(Root.PizzaKey, { value: FeedType.Pizza }),
-				createSelectMenuChoiceName(Root.BurgerKey, { value: FeedType.Burger }),
-				createSelectMenuChoiceName(Root.RiceKey, { value: FeedType.Rice }),
-				createSelectMenuChoiceName(Root.DessertKey, { value: FeedType.Dessert }),
-				createSelectMenuChoiceName(Root.DosaKey, { value: FeedType.Dosa }),
-				createSelectMenuChoiceName(Root.PastaKey, { value: FeedType.Pasta }),
-				createSelectMenuChoiceName(Root.SamosaKey, { value: FeedType.Samosa }),
-				createSelectMenuChoiceName(Root.BiryaniKey, { value: FeedType.Biryani })
+			applyLocalizedBuilder(option, 'commands/feed:optionsType').addChoices(
+				createSelectMenuChoiceName('commands/feed:pizza', { value: FeedType.Pizza }),
+				createSelectMenuChoiceName('commands/feed:burger', { value: FeedType.Burger }),
+				createSelectMenuChoiceName('commands/feed:rice', { value: FeedType.Rice }),
+				createSelectMenuChoiceName('commands/feed:dessert', { value: FeedType.Dessert }),
+				createSelectMenuChoiceName('commands/feed:dosa', { value: FeedType.Dosa }),
+				createSelectMenuChoiceName('commands/feed:pasta', { value: FeedType.Pasta }),
+				createSelectMenuChoiceName('commands/feed:samosa', { value: FeedType.Samosa }),
+				createSelectMenuChoiceName('commands/feed:biryani', { value: FeedType.Biryani })
 			)
 		)
 )
@@ -48,13 +46,13 @@ export class UserCommand extends Command {
 	private handleOk(interaction: Command.ChatInputInteraction, value: FeedResultOk, options: Required<Options>): MessageResponseOptions {
 		const t = getSupportedLanguageT(interaction);
 
-		const content = t(Root.Content, {
-			type: bold(t(Root.FoodKey(options.type))),
+		const content = t('commands/feed:content', {
+			type: bold(t(`commands/feed:${options.type}`)),
 			target: userMention(options.user.id)
 		});
 
 		const embed = new EmbedBuilder().setImage(value.image).setColor(BrandingColors.Primary);
-		const button = new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(t(Root.ButtonSource)).setURL(value.image);
+		const button = new ButtonBuilder().setStyle(ButtonStyle.Link).setLabel(t('commands/feed:buttonSource')).setURL(value.image);
 		return {
 			embeds: [embed.toJSON()],
 			components: [new ActionRowBuilder<ButtonBuilder>().addComponents(button).toJSON()],
@@ -67,7 +65,7 @@ export class UserCommand extends Command {
 		if (!isAbortError(error)) this.container.logger.error(error);
 
 		const embed = new EmbedBuilder()
-			.setDescription(resolveUserKey(interaction, Root.Error))
+			.setDescription(getSupportedUserLanguageT(interaction)('commands/feed:error'))
 			.setImage(FallbackImageUrl)
 			.setColor(BrandingColors.Secondary);
 		return { embeds: [embed.toJSON()], flags: MessageFlags.Ephemeral };
