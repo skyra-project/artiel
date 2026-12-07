@@ -1,10 +1,10 @@
-import { setup } from '#lib/setup/all';
 import { envParseInteger, envParseString } from '@skyra/env-utilities';
 import { Client, container } from '@skyra/http-framework';
 import { init, load } from '@skyra/http-framework-i18n';
 import { registerCommands } from '@skyra/shared-http-pieces';
 import { createBanner } from '@skyra/start-banner';
 import { atlas } from 'gradient-string';
+import { setup } from '#lib/setup/all';
 
 setup();
 

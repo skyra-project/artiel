@@ -1,8 +1,8 @@
-import { BrandingColors } from '#lib/common/constants';
 import type { ImageSize } from '@discordjs/rest';
 import { isNullishOrEmpty } from '@sapphire/utilities';
 import { container, type Interaction } from '@skyra/http-framework';
 import type { APIUser } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
 
 /**
  * Checks whether or not the user uses the new username change, defined by the
