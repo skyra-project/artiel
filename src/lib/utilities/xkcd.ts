@@ -1,12 +1,12 @@
-import { PathSrc } from '#lib/common/constants';
+import { readFile } from 'fs/promises';
 import { strikethrough } from '@discordjs/builders';
 import { cutText, isNullishOrEmpty } from '@sapphire/utilities';
 import { container } from '@skyra/http-framework';
 import { Json, safeFetch, safeTimedFetch } from '@skyra/safe-fetch';
 import type { APIApplicationCommandOptionChoice } from 'discord-api-types/v10';
-import { readFile } from 'fs/promises';
 import MiniSearch from 'minisearch';
 import TurndownService from 'turndown';
+import { PathSrc } from '#lib/common/constants';
 
 const engine = new MiniSearch<Comic>({
 	fields: ['title', 'alt', 'transcript', 'news'],

@@ -1,11 +1,11 @@
-import { PathSrc } from '#lib/common/constants';
+import { readFile } from 'node:fs/promises';
 import { Collection } from '@discordjs/collection';
 import { cutText } from '@sapphire/utilities';
 import { envParseString } from '@skyra/env-utilities';
 import { container } from '@skyra/http-framework';
 import { Json, safeFetch } from '@skyra/safe-fetch';
 import type { APIApplicationCommandOptionChoice } from 'discord-api-types/v10';
-import { readFile } from 'node:fs/promises';
+import { PathSrc } from '#lib/common/constants';
 
 let MinimumLength = 100;
 let MaximumLength = 0;

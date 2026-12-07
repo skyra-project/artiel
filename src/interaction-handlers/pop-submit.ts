@@ -1,11 +1,11 @@
-import { Colors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { getTag } from '#lib/utilities/discord';
-import { popGames } from '#lib/utilities/pop';
 import { EmbedBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { MessageFlags } from 'discord-api-types/v10';
+import { Colors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { getTag } from '#lib/utilities/discord';
+import { popGames } from '#lib/utilities/pop';
 
 const Root = LanguageKeys.Commands.Pop;
 

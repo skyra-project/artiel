@@ -1,10 +1,10 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { isAny } from '#lib/utilities/operators';
+import { randomInt } from 'node:crypto';
 import { HeadingLevel, bold, heading, underline } from '@discordjs/builders';
 import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
-import { randomInt } from 'node:crypto';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { isAny } from '#lib/utilities/operators';
 
 const Root = LanguageKeys.Commands.Dice;
 

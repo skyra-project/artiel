@@ -1,9 +1,9 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { getAvatar, getColor, getTag } from '#lib/utilities/discord';
 import { bold, EmbedBuilder, inlineCode } from '@discordjs/builders';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { getAvatar, getColor, getTag } from '#lib/utilities/discord';
 
 const Root = LanguageKeys.Commands.Love;
 
