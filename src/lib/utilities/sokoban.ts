@@ -333,7 +333,7 @@ export function buildSokobanGameFromVisualLevel(content: string): Result<Sokoban
 				rawComponent += char;
 				const componentResult = parseSingleComponent(rawComponent);
 				if (componentResult.isOk()) gameComponents.push(componentResult.unwrap());
-				else return componentResult;
+				else return err(componentResult.unwrapErr());
 				rawComponent = '';
 				break;
 			}
