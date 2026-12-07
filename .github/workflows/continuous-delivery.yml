@@ -11,6 +11,7 @@ on:
       - 'Dockerfile'
       - '.github/workflows/continuous-delivery.yml'
       - 'package.json'
+      - 'yarn.lock'
 
 jobs:
   PublishArtiel:
@@ -35,7 +36,9 @@ jobs:
           push: true
           context: .
           target: runner
-          tags: ghcr.io/skyra-project/artiel:latest
+          tags: |
+            ghcr.io/skyra-project/artiel:latest
+            ghcr.io/skyra-project/artiel:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Build and push Artiel migrate Docker image
