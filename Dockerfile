@@ -11,7 +11,7 @@ ENV CI=true
 ENV LOG_LEVEL=info
 ENV FORCE_COLOR=true
 
-RUN apk add --no-cache dumb-init \
+RUN apk add --no-cache dumb-init openssl \
  && npm install -g yarn@1
 
 COPY --chown=node:node yarn.lock .
