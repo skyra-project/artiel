@@ -70,7 +70,7 @@
 		"rimraf": "^5.0.10",
 		"sharp": "^0.33.5",
 		"tsx": "^4.19.2",
-		"typescript": "^5.4.5"
+		"typescript": "~6.0.3"
 	},
 	"resolutions": {
 		"ansi-regex": "^5.0.1",
