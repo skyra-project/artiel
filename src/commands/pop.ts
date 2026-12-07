@@ -5,20 +5,17 @@ import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType } from 'discord-api-types/v10';
 import { Colors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { popGames } from '#lib/utilities/pop';
 import { random } from '#lib/utilities/utils';
 
-const Root = LanguageKeys.Commands.Pop;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/pop:name', 'commands/pop:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsDuration).setMinValue(10).setMaxValue(120))
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsWidth).setMinValue(1).setMaxValue(10))
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsHeight).setMinValue(1).setMaxValue(8))
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsLength).setMinValue(3).setMaxValue(5))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/pop:optionsDuration').setMinValue(10).setMaxValue(120))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/pop:optionsWidth').setMinValue(1).setMaxValue(10))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/pop:optionsHeight').setMinValue(1).setMaxValue(8))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/pop:optionsLength').setMinValue(3).setMaxValue(5))
 )
 export class UserCommand extends Command {
 	private readonly characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -39,23 +36,23 @@ export class UserCommand extends Command {
 		const board = [...this.generateBoard(width, height, pop, solution)].join('\n');
 		const embed = new EmbedBuilder() //
 			.setColor(Colors.Indigo)
-			.setTitle(t(Root.Title))
+			.setTitle(t('commands/pop:title'))
 			.setDescription(board)
 			.setTimestamp();
 		const components = new ActionRowBuilder<ButtonBuilder>().addComponents(
 			new ButtonBuilder() //
 				.setCustomId(`pop.${solution}.${key}.${Date.now() + time + Time.Second}`)
-				.setLabel(t(Root.ButtonsInputSolution))
+				.setLabel(t('commands/pop:buttonsInputSolution'))
 				.setStyle(ButtonStyle.Secondary)
 		);
 
-		const response = await interaction.defer();
+		const response = await interaction.defer().unwrap();
 		await response.update({ embeds: [embed.toJSON()], components: [components.toJSON()] });
 
 		popGames.set(key, {
 			response,
 			timer: setTimeout(async () => {
-				embed.setColor(Colors.Red).setTitle(t(Root.TitleLost));
+				embed.setColor(Colors.Red).setTitle(t('commands/pop:titleLost'));
 
 				embed.setDescription(board.replaceAll('||', '').replaceAll('``', ''));
 				await response.update({ embeds: [embed.toJSON()], components: [] });

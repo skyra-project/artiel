@@ -3,17 +3,15 @@ import { Time } from '@sapphire/duration';
 import { isNullishOrEmpty } from '@sapphire/utilities';
 import { envParseString } from '@skyra/env-utilities';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, resolveKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { Json, isAbortError, safeTimedFetch, type FetchError } from '@skyra/safe-fetch';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
-const Root = LanguageKeys.Commands.Dog;
 const FallbackImageUrl = 'https://i.imgur.com/fSgnUKW.jpeg';
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/dog:name', 'commands/dog:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 )
@@ -51,7 +49,7 @@ export class UserCommand extends Command {
 
 	private handleError(interaction: Command.ChatInputInteraction, error: FetchError) {
 		if (!isAbortError(error)) this.container.logger.error(error);
-		return this.makeEmbed().setDescription(resolveKey(interaction, Root.Error));
+		return this.makeEmbed().setDescription(getSupportedLanguageT(interaction)('commands/dog:error'));
 	}
 }
 

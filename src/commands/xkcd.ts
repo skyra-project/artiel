@@ -9,10 +9,9 @@ import {
 } from '@discordjs/builders';
 import { isNullish } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterSubcommand, type AutocompleteInteractionArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import {
 	getArticle,
 	getArticleLineOptionEmoji,
@@ -23,10 +22,8 @@ import {
 } from '#lib/utilities/what-if';
 import { fetchComic, makeComicChoice, makeComicChoices, searchComic } from '#lib/utilities/xkcd';
 
-const Root = LanguageKeys.Commands.XKCD;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/xkcd:name', 'commands/xkcd:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 )
@@ -54,13 +51,15 @@ export class UserCommand extends Command {
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.Comic) //
-			.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsId).setMinValue(1).setAutocomplete(true).setRequired(true))
+		applyLocalizedBuilder(builder, 'commands/xkcd:comic') //
+			.addIntegerOption((builder) =>
+				applyLocalizedBuilder(builder, 'commands/xkcd:optionsId').setMinValue(1).setAutocomplete(true).setRequired(true)
+			)
 	)
 	public async comic(interaction: Command.ChatInputInteraction, options: Options) {
 		const comic = await fetchComic(options.id);
 		if (isNullish(comic)) {
-			const content = resolveUserKey(interaction, Root.NoComicFound, { value: options.id });
+			const content = getSupportedUserLanguageT(interaction)('commands/xkcd:noComicFound', { value: options.id });
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -79,7 +78,7 @@ export class UserCommand extends Command {
 		if (comic.transcript) {
 			const button = new ButtonBuilder() //
 				.setCustomId(`xkcd.${comic.id}.transcript`)
-				.setLabel(t(Root.ButtonsTranscript))
+				.setLabel(t('commands/xkcd:buttonsTranscript'))
 				.setStyle(ButtonStyle.Secondary);
 			components.addComponents(button);
 			hasButtons = true;
@@ -88,7 +87,7 @@ export class UserCommand extends Command {
 		if (comic.news) {
 			const button = new ButtonBuilder() //
 				.setCustomId(`xkcd.${comic.id}.news`)
-				.setLabel(t(Root.ButtonsNews))
+				.setLabel(t('commands/xkcd:buttonsNews'))
 				.setStyle(ButtonStyle.Secondary);
 			components.addComponents(button);
 			hasButtons = true;
@@ -104,13 +103,15 @@ export class UserCommand extends Command {
 	}
 
 	@RegisterSubcommand((builder) =>
-		applyLocalizedBuilder(builder, Root.WhatIf) //
-			.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsId).setMinValue(1).setAutocomplete(true).setRequired(true))
+		applyLocalizedBuilder(builder, 'commands/xkcd:whatIf') //
+			.addIntegerOption((builder) =>
+				applyLocalizedBuilder(builder, 'commands/xkcd:optionsId').setMinValue(1).setAutocomplete(true).setRequired(true)
+			)
 	)
 	public async whatIf(interaction: Command.ChatInputInteraction, options: Options) {
 		const article = getArticle(options.id);
 		if (isNullish(article)) {
-			const content = resolveUserKey(interaction, Root.NoComicFound, { value: options.id });
+			const content = getSupportedUserLanguageT(interaction)('commands/xkcd:noComicFound', { value: options.id });
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 

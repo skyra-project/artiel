@@ -1,12 +1,9 @@
 import { randomInt } from 'node:crypto';
 import { HeadingLevel, bold, heading, underline } from '@discordjs/builders';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { isAny } from '#lib/utilities/operators';
-
-const Root = LanguageKeys.Commands.Dice;
 
 enum OnCriticalReroll {
 	Nothing,
@@ -17,52 +14,52 @@ enum OnCriticalReroll {
 }
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription) //
+	applyLocalizedBuilder(builder, 'commands/dice:name', 'commands/dice:description') //
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
 		.addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsPreset).addChoices(
-				createSelectMenuChoiceName(Root.PresetD2, { value: 'd2' }),
-				createSelectMenuChoiceName(Root.PresetD4, { value: 'd4' }),
-				createSelectMenuChoiceName(Root.PresetD6, { value: 'd6' }),
-				createSelectMenuChoiceName(Root.PresetD8, { value: 'd8' }),
-				createSelectMenuChoiceName(Root.PresetD10, { value: 'd10' }),
-				createSelectMenuChoiceName(Root.PresetD10Ren, { value: 'd10:ren' }),
-				createSelectMenuChoiceName(Root.PresetD12, { value: 'd12' }),
-				createSelectMenuChoiceName(Root.PresetD20, { value: 'd20:dnd5e' }),
-				createSelectMenuChoiceName(Root.PresetD100, { value: 'd100' }),
-				createSelectMenuChoiceName(Root.PresetFate, { value: 'fate' })
+			applyLocalizedBuilder(builder, 'commands/dice:optionsPreset').addChoices(
+				createSelectMenuChoiceName('commands/dice:presetD2', { value: 'd2' }),
+				createSelectMenuChoiceName('commands/dice:presetD4', { value: 'd4' }),
+				createSelectMenuChoiceName('commands/dice:presetD6', { value: 'd6' }),
+				createSelectMenuChoiceName('commands/dice:presetD8', { value: 'd8' }),
+				createSelectMenuChoiceName('commands/dice:presetD10', { value: 'd10' }),
+				createSelectMenuChoiceName('commands/dice:presetD10Ren', { value: 'd10:ren' }),
+				createSelectMenuChoiceName('commands/dice:presetD12', { value: 'd12' }),
+				createSelectMenuChoiceName('commands/dice:presetD20', { value: 'd20:dnd5e' }),
+				createSelectMenuChoiceName('commands/dice:presetD100', { value: 'd100' }),
+				createSelectMenuChoiceName('commands/dice:presetFate', { value: 'fate' })
 			)
 		)
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsRolls).setMinValue(1).setMaxValue(10))
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsFaces).setMinValue(2).setMaxValue(100))
-		.addIntegerOption((builder) => applyLocalizedBuilder(builder, Root.OptionsModifier))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/dice:optionsRolls').setMinValue(1).setMaxValue(10))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/dice:optionsFaces').setMinValue(2).setMaxValue(100))
+		.addIntegerOption((builder) => applyLocalizedBuilder(builder, 'commands/dice:optionsModifier'))
 		.addStringOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsSelection).addChoices(
-				createSelectMenuChoiceName(Root.SelectionAddition, { value: 'addition' }),
-				createSelectMenuChoiceName(Root.SelectionGreatest, { value: 'greatest' }),
-				createSelectMenuChoiceName(Root.SelectionLeast, { value: 'least' })
+			applyLocalizedBuilder(builder, 'commands/dice:optionsSelection').addChoices(
+				createSelectMenuChoiceName('commands/dice:selectionAddition', { value: 'addition' }),
+				createSelectMenuChoiceName('commands/dice:selectionGreatest', { value: 'greatest' }),
+				createSelectMenuChoiceName('commands/dice:selectionLeast', { value: 'least' })
 			)
 		)
 		.addIntegerOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsOnCriticalSuccess).addChoices(
-				createSelectMenuChoiceName(Root.OnCriticalNothing, { value: OnCriticalReroll.Nothing }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollOnce, { value: OnCriticalReroll.RerollOnce }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollTwice, { value: OnCriticalReroll.RerollTwice }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollThrice, { value: OnCriticalReroll.RerollThrice }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollIndefinitely, { value: OnCriticalReroll.RerollIndefinitely })
+			applyLocalizedBuilder(builder, 'commands/dice:optionsOnCriticalSuccess').addChoices(
+				createSelectMenuChoiceName('commands/dice:onCriticalNothing', { value: OnCriticalReroll.Nothing }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollOnce', { value: OnCriticalReroll.RerollOnce }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollTwice', { value: OnCriticalReroll.RerollTwice }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollThrice', { value: OnCriticalReroll.RerollThrice }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollIndefinitely', { value: OnCriticalReroll.RerollIndefinitely })
 			)
 		)
 		.addIntegerOption((builder) =>
-			applyLocalizedBuilder(builder, Root.OptionsOnCriticalFailure).addChoices(
-				createSelectMenuChoiceName(Root.OnCriticalNothing, { value: OnCriticalReroll.Nothing }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollOnce, { value: OnCriticalReroll.RerollOnce }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollTwice, { value: OnCriticalReroll.RerollTwice }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollThrice, { value: OnCriticalReroll.RerollThrice }),
-				createSelectMenuChoiceName(Root.OnCriticalRerollIndefinitely, { value: OnCriticalReroll.RerollIndefinitely })
+			applyLocalizedBuilder(builder, 'commands/dice:optionsOnCriticalFailure').addChoices(
+				createSelectMenuChoiceName('commands/dice:onCriticalNothing', { value: OnCriticalReroll.Nothing }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollOnce', { value: OnCriticalReroll.RerollOnce }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollTwice', { value: OnCriticalReroll.RerollTwice }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollThrice', { value: OnCriticalReroll.RerollThrice }),
+				createSelectMenuChoiceName('commands/dice:onCriticalRerollIndefinitely', { value: OnCriticalReroll.RerollIndefinitely })
 			)
 		)
-		.addBooleanOption((builder) => applyLocalizedBuilder(builder, Root.OptionsHide))
+		.addBooleanOption((builder) => applyLocalizedBuilder(builder, 'commands/dice:optionsHide'))
 )
 export class UserCommand extends Command {
 	public override async chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
@@ -76,7 +73,7 @@ export class UserCommand extends Command {
 			options['on-critical-failure']
 		);
 
-		const lines = [heading(resolveKey(interaction, Root.Title, { dice }), HeadingLevel.Three)] as string[];
+		const lines = [heading(getSupportedLanguageT(interaction)('commands/dice:title', { dice }), HeadingLevel.Three)] as string[];
 		if (!(results.length === 1 && !complex)) {
 			lines.push(render);
 		}

@@ -1,8 +1,7 @@
 import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
 import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
-import { ButtonStyle, MessageFlags, type APIButtonComponentWithCustomId } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { ButtonStyle, MessageFlags, type APIActionRowComponent, type APIButtonComponentWithCustomId } from 'discord-api-types/v10';
 import {
 	buildGameControls,
 	buildSokobanGameFromResolvableLevel,
@@ -10,8 +9,6 @@ import {
 	Direction,
 	encodeResolvableLevel
 } from '#lib/utilities/sokoban';
-
-const Root = LanguageKeys.Commands.Sokoban;
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ButtonInteraction, [directionOrRetry, startTimestampOrEncodedLevel, moves]: Parameters) {
@@ -34,7 +31,7 @@ export class UserHandler extends InteractionHandler {
 		const gameBoardResult = buildSokobanGameFromVisualLevel(interaction.message.content);
 		if (gameBoardResult.isErr()) {
 			return interaction.update({
-				content: t(LanguageKeys.Commands.Sokoban.InvalidComponent, { value: gameBoardResult.unwrapErr() }),
+				content: t('commands/sokoban:invalidComponent', { value: gameBoardResult.unwrapErr() }),
 				components: [],
 				flags: MessageFlags.Ephemeral
 			});
@@ -49,22 +46,23 @@ export class UserHandler extends InteractionHandler {
 		if (level.checkWinCondition()) {
 			return interaction.update({
 				// We use `round(ms / 1000 * 100) / 100` to convert ms to seconds and round to 2 digits, which can be simplified to `round(ms / 10) / 100`.
-				content: `${t(Root.Victory, { seconds: Math.round((Date.now() - startTimestamp) / 10) / 100, moves })}\n${updatedLevel}`,
+				content: `${t('commands/sokoban:victory', { seconds: Math.round((Date.now() - startTimestamp) / 10) / 100, moves: moves ?? 0 })}\n${updatedLevel}`,
 				components: [],
 				flags: MessageFlags.Ephemeral
 			});
 		}
 
-		const encodedLevelFromLevelComponent = (interaction.message.components?.[0].components[0] as APIButtonComponentWithCustomId).custom_id;
+		const encodedLevelFromLevelComponent = (interaction.message.components?.[0] as APIActionRowComponent<APIButtonComponentWithCustomId>)
+			.components[0].custom_id;
 
 		// check lose condition, if met, send defeat message
 		if (pushedBoxOption.isSomeAnd((box) => level.checkLoseCondition(box))) {
 			const retryButton = new ButtonBuilder()
 				.setCustomId(`sokoban.retry.${encodedLevelFromLevelComponent.replaceAll('.', '-')}`)
-				.setLabel(t(Root.Retry))
+				.setLabel(t('commands/sokoban:retry'))
 				.setStyle(ButtonStyle.Danger);
 			const components = [new ActionRowBuilder<ButtonBuilder>().addComponents(retryButton).toJSON()];
-			return interaction.update({ content: `${t(Root.Defeat)}\n${updatedLevel}`, components, flags: MessageFlags.Ephemeral });
+			return interaction.update({ content: `${t('commands/sokoban:defeat')}\n${updatedLevel}`, components, flags: MessageFlags.Ephemeral });
 		}
 
 		// update message
