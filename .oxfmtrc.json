@@ -13,7 +13,7 @@
 		"ignoreCase": false,
 		"groups": ["side_effect", "builtin", "external", ["internal", "subpath"], ["parent", "sibling", "index"], "unknown"]
 	},
-	"ignorePatterns": ["CHANGELOG.md", "src/locales/**/*.json", "prisma/migrations/**"],
+	"ignorePatterns": ["CHANGELOG.md", "src/locales/**/*.json", "prisma/migrations/**", "src/generated/data/**"],
 	"overrides": [
 		{
 			"files": ["*.yml", "*.yaml"],
