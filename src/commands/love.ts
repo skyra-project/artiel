@@ -2,16 +2,13 @@ import { bold, EmbedBuilder, inlineCode } from '@discordjs/builders';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getAvatar, getColor, getTag } from '#lib/utilities/discord';
 
-const Root = LanguageKeys.Commands.Love;
-
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription) //
+	applyLocalizedBuilder(builder, 'commands/love:name', 'commands/love:description') //
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.PrivateChannel)
-		.addUserOption((builder) => applyLocalizedBuilder(builder, Root.OptionsUser).setRequired(true))
+		.addUserOption((builder) => applyLocalizedBuilder(builder, 'commands/love:optionsUser').setRequired(true))
 )
 export class UserCommand extends Command {
 	/**
@@ -28,20 +25,20 @@ export class UserCommand extends Command {
 
 		let result: string;
 		if (estimatedPercentage < 45) {
-			result = t(Root.Less45);
+			result = t('commands/love:less45');
 		} else if (estimatedPercentage < 75) {
-			result = t(Root.Less75);
+			result = t('commands/love:less75');
 		} else if (estimatedPercentage < 100) {
-			result = t(Root.Less100);
+			result = t('commands/love:less100');
 		} else {
-			result = t(isSelf ? Root.Itself : Root.At100);
+			result = t(isSelf ? 'commands/love:itself' : 'commands/love:at100');
 		}
 
 		const description = [
 			`💗 ${bold(getTag(options.user.user))}`,
 			`💗 ${bold(getTag(interaction.user))}\n`,
 			`${estimatedPercentage}% ${inlineCode(`[${'█'.repeat(Math.round(percentage * 40)).padEnd(40, this.NonBreakingSpace)}]`)}\n`,
-			`${bold(t(Root.Result))}: ${result}`
+			`${bold(t('commands/love:result'))}: ${result}`
 		].join('\n');
 		const embed = new EmbedBuilder()
 			.setColor(getColor(interaction))
