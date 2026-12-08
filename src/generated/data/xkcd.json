@@ -29977,5 +29977,23 @@
 		"alt": "The universe is darker than your body is wet, and the universe contains more dark matter than water, but the fraction of the universe that's water is much larger than the fraction of your body that's dark matter.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3333,
+		"date": 1796385600000,
+		"title": "Canal Construction",
+		"image": "https://imgs.xkcd.com/comics/canal_construction.png",
+		"alt": "It was put back in place fairly quickly after the canal was constructed, but after a few incidents over the years, there are now signs warning passengers transiting the canal not to grab the North America side and yank firmly.",
+		"transcript": null,
+		"news": null
+	},
+	{
+		"id": 3334,
+		"date": 1796644800000,
+		"title": "Metacleaner",
+		"image": "https://imgs.xkcd.com/comics/metacleaner.png",
+		"alt": "UPDATE: I'm reading the metacleaner's maintenance manual and I've learned something very upsetting.",
+		"transcript": null,
+		"news": null
 	}
 ]
