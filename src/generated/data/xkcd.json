@@ -30004,5 +30004,14 @@
 		"alt": "Making them do age verification is silly enough, but the real insult is giving them a CAPTCHA full of Earth objects that they barely remember.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3336,
+		"date": 1796990400000,
+		"title": "Bank Exchange",
+		"image": "https://imgs.xkcd.com/comics/bank_exchange.png",
+		"alt": "Sadly, regulations prohibit them from accepting most idle games, but their coverage is otherwise pretty good--I got a huge payout when I found an old Windows drive with my Space Cadet Pinball high scores.",
+		"transcript": null,
+		"news": null
 	}
 ]
