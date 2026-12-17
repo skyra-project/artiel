@@ -1,9 +1,9 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { escapeMarkdown } from '@discordjs/builders';
 import { envParseArray } from '@skyra/env-utilities';
 import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 
 const Root = LanguageKeys.Commands.Rate;
 

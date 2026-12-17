@@ -1,14 +1,3 @@
-import { BrandingColors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import {
-	getArticle,
-	getArticleLineOptionEmoji,
-	getArticleLineOptionName,
-	makeArticleChoice,
-	makeArticleChoices,
-	searchArticle
-} from '#lib/utilities/what-if';
-import { fetchComic, makeComicChoice, makeComicChoices, searchComic } from '#lib/utilities/xkcd';
 import {
 	ActionRowBuilder,
 	ButtonBuilder,
@@ -22,6 +11,17 @@ import { isNullish } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterSubcommand, type AutocompleteInteractionArguments } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT, resolveUserKey } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
+import { BrandingColors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import {
+	getArticle,
+	getArticleLineOptionEmoji,
+	getArticleLineOptionName,
+	makeArticleChoice,
+	makeArticleChoices,
+	searchArticle
+} from '#lib/utilities/what-if';
+import { fetchComic, makeComicChoice, makeComicChoices, searchComic } from '#lib/utilities/xkcd';
 
 const Root = LanguageKeys.Commands.XKCD;
 

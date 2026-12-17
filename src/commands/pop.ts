@@ -1,13 +1,13 @@
-import { Colors } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { popGames } from '#lib/utilities/pop';
-import { random } from '#lib/utilities/utils';
 import { ActionRowBuilder, ButtonBuilder, EmbedBuilder, inlineCode, spoiler } from '@discordjs/builders';
 import { Time } from '@sapphire/duration';
 import { DiscordSnowflake } from '@sapphire/snowflake';
 import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType } from 'discord-api-types/v10';
+import { Colors } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { popGames } from '#lib/utilities/pop';
+import { random } from '#lib/utilities/utils';
 
 const Root = LanguageKeys.Commands.Pop;
 

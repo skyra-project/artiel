@@ -1,12 +1,12 @@
-import { PathSrc } from '#lib/common/constants';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { readFile } from 'fs/promises';
 import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
 import { Collection } from '@discordjs/collection';
 import { err, none, ok, some, type Option, type Result } from '@sapphire/result';
 import { cutText } from '@sapphire/utilities';
 import type { TFunction } from '@skyra/http-framework-i18n';
 import { ButtonStyle, type APIApplicationCommandOptionChoice } from 'discord-api-types/v10';
-import { readFile } from 'fs/promises';
+import { PathSrc } from '#lib/common/constants';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { getEmojiData } from './discord.js';
 
 export enum EmojiGameComponent {

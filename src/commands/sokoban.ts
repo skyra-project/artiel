@@ -1,12 +1,3 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import {
-	buildGameControls,
-	buildSokobanGameFromResolvableLevel,
-	encodeResolvableLevel,
-	getLevel,
-	makeLevelChoices,
-	searchLevels
-} from '#lib/utilities/sokoban';
 import {
 	Command,
 	RegisterCommand,
@@ -16,6 +7,15 @@ import {
 } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import {
+	buildGameControls,
+	buildSokobanGameFromResolvableLevel,
+	encodeResolvableLevel,
+	getLevel,
+	makeLevelChoices,
+	searchLevels
+} from '#lib/utilities/sokoban';
 
 const Root = LanguageKeys.Commands.Sokoban;
 

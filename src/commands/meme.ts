@@ -1,3 +1,11 @@
+import { inlineCode, userMention } from '@discordjs/builders';
+import { Collection } from '@discordjs/collection';
+import type { RawFile } from '@discordjs/rest';
+import { isNullish, isNullishOrEmpty } from '@sapphire/utilities';
+import { Command, RegisterCommand, type AutocompleteInteractionArguments, type TransformedArguments } from '@skyra/http-framework';
+import { applyLocalizedBuilder, resolveKey, resolveUserKey } from '@skyra/http-framework-i18n';
+import { Canvas, Image, filter, loadImage } from 'canvas-constructor/napi-rs';
+import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
 import { Fonts } from '#lib/common/constants';
 import { escapeInlineCode } from '#lib/common/escape';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
@@ -16,14 +24,6 @@ import {
 	type EntryBoxModifiersOutlineType,
 	type HexadecimalColor
 } from '#lib/utilities/meme';
-import { inlineCode, userMention } from '@discordjs/builders';
-import { Collection } from '@discordjs/collection';
-import type { RawFile } from '@discordjs/rest';
-import { isNullish, isNullishOrEmpty } from '@sapphire/utilities';
-import { Command, RegisterCommand, type AutocompleteInteractionArguments, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, resolveKey, resolveUserKey } from '@skyra/http-framework-i18n';
-import { Canvas, Image, filter, loadImage } from 'canvas-constructor/napi-rs';
-import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
 
 const Root = LanguageKeys.Commands.Meme;
 

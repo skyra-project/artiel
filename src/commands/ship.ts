@@ -1,5 +1,3 @@
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-import { getAvatar, getTag } from '#lib/utilities/discord';
 import { bold } from '@discordjs/builders';
 import type { RawFile } from '@discordjs/rest';
 import { Result, err, ok } from '@sapphire/result';
@@ -8,6 +6,8 @@ import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveKey, resolveU
 import { isAbortError } from '@skyra/safe-fetch';
 import { Canvas, Image, Path2D, filter, loadImage } from 'canvas-constructor/napi-rs';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
+import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { getAvatar, getTag } from '#lib/utilities/discord';
 
 const Root = LanguageKeys.Commands.Ship;
 
