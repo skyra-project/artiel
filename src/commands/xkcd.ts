@@ -9,7 +9,7 @@ import {
 } from '@discordjs/builders';
 import { isNullish } from '@sapphire/utilities';
 import { Command, RegisterCommand, RegisterSubcommand, type AutocompleteInteractionArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT, resolveUserT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
 import {
@@ -59,7 +59,7 @@ export class UserCommand extends Command {
 	public async comic(interaction: Command.ChatInputInteraction, options: Options) {
 		const comic = await fetchComic(options.id);
 		if (isNullish(comic)) {
-			const content = getSupportedUserLanguageT(interaction)('commands/xkcd:noComicFound', { value: options.id });
+			const content = resolveUserT(interaction)('commands/xkcd:noComicFound', { value: options.id });
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
@@ -73,7 +73,7 @@ export class UserCommand extends Command {
 		if (comic.alt) embed.setDescription(comic.alt);
 
 		let hasButtons = false;
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 		const components = new ActionRowBuilder<ButtonBuilder>();
 		if (comic.transcript) {
 			const button = new ButtonBuilder() //
@@ -111,7 +111,7 @@ export class UserCommand extends Command {
 	public async whatIf(interaction: Command.ChatInputInteraction, options: Options) {
 		const article = getArticle(options.id);
 		if (isNullish(article)) {
-			const content = getSupportedUserLanguageT(interaction)('commands/xkcd:noComicFound', { value: options.id });
+			const content = resolveUserT(interaction)('commands/xkcd:noComicFound', { value: options.id });
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 

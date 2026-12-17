@@ -1,6 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { resolveUserT } from '@skyra/http-framework-i18n';
 import { ButtonStyle, MessageFlags, type APIActionRowComponent, type APIButtonComponentWithCustomId } from 'discord-api-types/v10';
 import {
 	buildGameControls,
@@ -12,7 +12,7 @@ import {
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ButtonInteraction, [directionOrRetry, startTimestampOrEncodedLevel, moves]: Parameters) {
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		// if the restart button is pressed, reset the current level
 		if (directionOrRetry === 'retry') {
 			const encodedLevel = startTimestampOrEncodedLevel!.replaceAll('-', '.');

@@ -1,7 +1,7 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { Time } from '@sapphire/duration';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT } from '@skyra/http-framework-i18n';
 import { Json, isAbortError, safeTimedFetch, type FetchError } from '@skyra/safe-fetch';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
@@ -31,7 +31,7 @@ export class UserCommand extends Command {
 
 	private handleError(interaction: Command.ChatInputInteraction, error: FetchError) {
 		if (!isAbortError(error)) this.container.logger.error(error);
-		return this.makeEmbed().setDescription(getSupportedLanguageT(interaction)('commands/fox:error'));
+		return this.makeEmbed().setDescription(resolveT(interaction)('commands/fox:error'));
 	}
 }
 

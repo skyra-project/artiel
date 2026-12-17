@@ -1,6 +1,6 @@
 import { bold, EmbedBuilder, inlineCode } from '@discordjs/builders';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
 import { getAvatar, getColor, getTag } from '#lib/utilities/discord';
 
@@ -21,7 +21,7 @@ export class UserCommand extends Command {
 		const isSelf = interaction.user.id === options.user.id;
 		const percentage = isSelf ? 1 : Math.random();
 		const estimatedPercentage = Math.ceil(percentage * 100);
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 
 		let result: string;
 		if (estimatedPercentage < 45) {

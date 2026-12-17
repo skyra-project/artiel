@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { HeadingLevel, bold, heading, underline } from '@discordjs/builders';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { isAny } from '#lib/utilities/operators';
 
@@ -73,7 +73,7 @@ export class UserCommand extends Command {
 			options['on-critical-failure']
 		);
 
-		const lines = [heading(getSupportedLanguageT(interaction)('commands/dice:title', { dice }), HeadingLevel.Three)] as string[];
+		const lines = [heading(resolveT(interaction)('commands/dice:title', { dice }), HeadingLevel.Three)] as string[];
 		if (!(results.length === 1 && !complex)) {
 			lines.push(render);
 		}

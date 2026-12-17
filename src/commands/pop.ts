@@ -2,7 +2,7 @@ import { ActionRowBuilder, ButtonBuilder, EmbedBuilder, inlineCode, spoiler } fr
 import { Time } from '@sapphire/duration';
 import { DiscordSnowflake } from '@sapphire/snowflake';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType } from 'discord-api-types/v10';
 import { Colors } from '#lib/common/constants';
 import { popGames } from '#lib/utilities/pop';
@@ -21,7 +21,7 @@ export class UserCommand extends Command {
 	private readonly characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
 	public override async chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 		const [time, width, height, length] = [
 			options.duration ? options.duration * Time.Second : Time.Second * 30,
 			options.width ?? 8,

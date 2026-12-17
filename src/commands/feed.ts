@@ -1,7 +1,7 @@
 import { ActionRowBuilder, bold, ButtonBuilder, EmbedBuilder, userMention } from '@discordjs/builders';
 import { Time } from '@sapphire/duration';
 import { Command, RegisterCommand, type MessageResponseOptions, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveT, resolveUserT } from '@skyra/http-framework-i18n';
 import { isAbortError, Json, safeTimedFetch, type FetchError } from '@skyra/safe-fetch';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
@@ -44,7 +44,7 @@ export class UserCommand extends Command {
 	}
 
 	private handleOk(interaction: Command.ChatInputInteraction, value: FeedResultOk, options: Required<Options>): MessageResponseOptions {
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 
 		const content = t('commands/feed:content', {
 			type: bold(t(`commands/feed:${options.type}`)),
@@ -65,7 +65,7 @@ export class UserCommand extends Command {
 		if (!isAbortError(error)) this.container.logger.error(error);
 
 		const embed = new EmbedBuilder()
-			.setDescription(getSupportedUserLanguageT(interaction)('commands/feed:error'))
+			.setDescription(resolveUserT(interaction)('commands/feed:error'))
 			.setImage(FallbackImageUrl)
 			.setColor(BrandingColors.Secondary);
 		return { embeds: [embed.toJSON()], flags: MessageFlags.Ephemeral };

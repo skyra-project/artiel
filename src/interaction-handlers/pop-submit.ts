@@ -1,6 +1,6 @@
 import { EmbedBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { resolveT } from '@skyra/http-framework-i18n';
 import { MessageFlags, type ModalSubmitActionRowComponent } from 'discord-api-types/v10';
 import { Colors } from '#lib/common/constants';
 import { getTag } from '#lib/utilities/discord';
@@ -8,7 +8,7 @@ import { popGames } from '#lib/utilities/pop';
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ModalInteraction, parameters: Parameters) {
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 
 		const [solution, gameKeyString, timestamp] = parameters;
 		const gameKey = BigInt(gameKeyString);

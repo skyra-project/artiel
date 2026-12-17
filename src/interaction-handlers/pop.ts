@@ -1,11 +1,11 @@
 import { ActionRowBuilder, ModalBuilder, TextInputBuilder } from '@discordjs/builders';
 import { InteractionHandler } from '@skyra/http-framework';
-import { getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { resolveT } from '@skyra/http-framework-i18n';
 import { TextInputStyle } from 'discord-api-types/v10';
 
 export class UserHandler extends InteractionHandler {
 	public async run(interaction: InteractionHandler.ButtonInteraction) {
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 
 		return interaction.showModal(
 			new ModalBuilder()

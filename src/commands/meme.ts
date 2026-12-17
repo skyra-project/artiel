@@ -3,7 +3,7 @@ import { Collection } from '@discordjs/collection';
 import type { RawFile } from '@discordjs/rest';
 import { isNullish, isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand, type AutocompleteInteractionArguments, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT, resolveUserT } from '@skyra/http-framework-i18n';
 import { Canvas, Image, filter, loadImage } from 'canvas-constructor/napi-rs';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
 import { Fonts } from '#lib/common/constants';
@@ -47,7 +47,7 @@ export class UserCommand extends Command {
 	public override async chatInputRun(interaction: Command.ChatInputInteraction, options: Options) {
 		const entry = getMeme(options.name);
 		if (isNullish(entry)) {
-			const content = getSupportedUserLanguageT(interaction)('commands/meme:noEntryFound', {
+			const content = resolveUserT(interaction)('commands/meme:noEntryFound', {
 				value: inlineCode(escapeInlineCode(options.name))
 			});
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
@@ -273,7 +273,7 @@ export class UserCommand extends Command {
 	}
 
 	private generateAlt(interaction: Command.ChatInputInteraction, entry: Entry, parts: readonly string[]) {
-		return getSupportedLanguageT(interaction)('commands/meme:altText', {
+		return resolveT(interaction)('commands/meme:altText', {
 			template: entry.name,
 			parts: parts.map((part, index) => `${index + 1}. ${part.trim()}`).join(' | ')
 		});

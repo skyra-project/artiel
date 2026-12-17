@@ -2,7 +2,7 @@ import { bold } from '@discordjs/builders';
 import type { RawFile } from '@discordjs/rest';
 import { Result, err, ok } from '@sapphire/result';
 import { Command, RegisterCommand, type TransformedArguments } from '@skyra/http-framework';
-import { applyLocalizedBuilder, createSelectMenuChoiceName, getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, createSelectMenuChoiceName, resolveT, resolveUserT } from '@skyra/http-framework-i18n';
 import { isAbortError } from '@skyra/safe-fetch';
 import { Canvas, Image, Path2D, filter, loadImage } from 'canvas-constructor/napi-rs';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags, type APIUser } from 'discord-api-types/v10';
@@ -77,7 +77,7 @@ export class UserCommand extends Command {
 		const authorTag = getTag(author);
 		const targetTag = getTag(target);
 		const file = { name: 'ship.png', data: await canvas.pngAsync(), contentType: 'image/png' } satisfies RawFile;
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 		return response.update({
 			files: [file],
 			attachments: [{ id: '0', description: t('commands/ship:altText', { author: authorTag, target: targetTag, name }) }],
@@ -88,12 +88,12 @@ export class UserCommand extends Command {
 
 	private handleErr(interaction: Command.ChatInputInteraction, error: Error) {
 		if (isAbortError(error)) {
-			const content = getSupportedUserLanguageT(interaction)('commands/ship:abortError');
+			const content = resolveUserT(interaction)('commands/ship:abortError');
 			return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 		}
 
 		this.container.logger.error('[SHIP]', error);
-		const content = getSupportedUserLanguageT(interaction)('commands/ship:unknownError');
+		const content = resolveUserT(interaction)('commands/ship:unknownError');
 		return interaction.reply({ content, flags: MessageFlags.Ephemeral });
 	}
 

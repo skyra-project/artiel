@@ -2,7 +2,7 @@ import { ActionRowBuilder, ButtonBuilder, EmbedBuilder } from '@discordjs/builde
 import { Time } from '@sapphire/duration';
 import { isNullishOrEmpty } from '@sapphire/utilities';
 import { Command, RegisterCommand } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveT } from '@skyra/http-framework-i18n';
 import { Json, isAbortError, safeTimedFetch, type FetchError } from '@skyra/safe-fetch';
 import { ApplicationIntegrationType, ButtonStyle, InteractionContextType } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
@@ -29,7 +29,7 @@ export class UserCommand extends Command {
 	}
 
 	private makeData(interaction: Command.ChatInputInteraction, url = FallbackImageUrl, source?: string | null) {
-		const t = getSupportedLanguageT(interaction);
+		const t = resolveT(interaction);
 		const embed = new EmbedBuilder().setImage(url).setColor(BrandingColors.Primary);
 
 		const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -55,7 +55,7 @@ export class UserCommand extends Command {
 		if (!isAbortError(error)) this.container.logger.error(error);
 
 		const data = this.makeData(interaction);
-		data.embed.setDescription(getSupportedLanguageT(interaction)('commands/bunny:error'));
+		data.embed.setDescription(resolveT(interaction)('commands/bunny:error'));
 		return data;
 	}
 

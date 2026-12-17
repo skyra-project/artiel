@@ -5,7 +5,7 @@ import {
 	type AutocompleteInteractionArguments,
 	type MessageResponseOptions
 } from '@skyra/http-framework';
-import { applyLocalizedBuilder, getSupportedUserLanguageT } from '@skyra/http-framework-i18n';
+import { applyLocalizedBuilder, resolveUserT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType, MessageFlags } from 'discord-api-types/v10';
 import {
 	buildGameControls,
@@ -27,7 +27,7 @@ export class UserCommand extends Command {
 			.addStringOption((builder) => applyLocalizedBuilder(builder, 'commands/sokoban:optionChooseLevel').setAutocomplete(true))
 	)
 	public async playLevel(interaction: Command.ChatInputInteraction, options: PlayLevelOptions) {
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const resolvableLevel = getLevel(options.level);
 		if (!resolvableLevel) {
 			return interaction.reply({
@@ -54,7 +54,7 @@ export class UserCommand extends Command {
 	}
 
 	private prepareLevel(interaction: Command.ChatInputInteraction, level: string) {
-		const t = getSupportedUserLanguageT(interaction);
+		const t = resolveUserT(interaction);
 		const levelResult = buildSokobanGameFromResolvableLevel(level, t);
 
 		const data: MessageResponseOptions = levelResult.match({
