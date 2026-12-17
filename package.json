@@ -32,7 +32,7 @@
 		"@napi-rs/canvas": "^0.1.58",
 		"@prisma/client": "^5.21.1",
 		"@sapphire/duration": "^1.1.2",
-		"@sapphire/result": "^2.6.6",
+		"@sapphire/result": "^2.7.2",
 		"@sapphire/snowflake": "^3.5.3",
 		"@sapphire/utilities": "^3.17.0",
 		"@skyra/env-utilities": "^1.3.0",
@@ -70,7 +70,7 @@
 		"rimraf": "^5.0.10",
 		"sharp": "^0.33.5",
 		"tsx": "^4.19.2",
-		"typescript": "^5.4.5"
+		"typescript": "~6.0.3"
 	},
 	"resolutions": {
 		"ansi-regex": "^5.0.1",
