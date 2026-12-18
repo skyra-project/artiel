@@ -59,7 +59,7 @@
 		"@discordjs/rest": "2.6.3",
 		"@sapphire/pieces": "5.0.2",
 		"@sapphire/ts-config": "^5.0.1",
-		"@skyra/i18next-type-generator": "link:D:/r/archid/archid-components/.claude/worktrees/bots-link/packages/i18next-type-generator",
+		"@skyra/i18next-type-generator": "^1.0.0",
 		"@types/cron": "^2.4.3",
 		"@types/gradient-string": "^1.1.6",
 		"@types/node": "^26.6.11",
