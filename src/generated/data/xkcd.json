@@ -30031,5 +30031,23 @@
 		"alt": "Hello, internet friends.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3339,
+		"date": 1797595200000,
+		"title": "Monthly",
+		"image": "https://imgs.xkcd.com/comics/monthly.png",
+		"alt": "I don't see why they say to do a test restore from backup so often. A lot of the time it doesn't work and we lose everything!",
+		"transcript": null,
+		"news": null
+	},
+	{
+		"id": 3340,
+		"date": 1797854400000,
+		"title": "Landing Rockets",
+		"image": "https://imgs.xkcd.com/comics/landing_rockets.png",
+		"alt": "It's just that it's not on the aerospace licensing exam for Earth, so we never had to learn it.",
+		"transcript": null,
+		"news": null
 	}
 ]
