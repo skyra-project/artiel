@@ -8,7 +8,7 @@ import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 const Root = LanguageKeys.Commands.ConnectFour;
 
 /** The amount of moves Artiel looks ahead. */
-const Depths = { easy: 4, medium: 6, hard: 8 } as const;
+const Depths = { easy: 3, medium: 5, hard: 7 } as const;
 
 @RegisterCommand((builder) =>
 	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
