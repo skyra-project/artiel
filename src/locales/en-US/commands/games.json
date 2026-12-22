@@ -1,0 +1,13 @@
+{
+	"opponentBot": "I am sorry, but I do not think they would like to stop doing what they are doing and play with humans.",
+	"opponentSelf": "You must be so sad to play against yourself. Try again with another user, or play against me!",
+	"challengeAccept": "Accept",
+	"challengeDecline": "Decline",
+	"challengeDeclined": "I am sorry, but {{user}} refused to play.",
+	"notYourChallenge": "This challenge is not for you.",
+	"notYourGame": "You are not playing in this match.",
+	"notYourTurn": "It is not your turn yet!",
+	"turn": "({{icon}}) Turn for {{user}}!",
+	"winner": "Winner is... {{user}}!",
+	"draw": "This match concluded in a **draw**!"
+}
