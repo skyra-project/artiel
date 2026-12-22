@@ -1,3 +1,4 @@
+import type {} from '@sapphire/pieces';
 import { container } from '@skyra/http-framework';
 import { Logger } from '@skyra/logger';
 
