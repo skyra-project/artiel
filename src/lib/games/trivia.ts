@@ -3,7 +3,7 @@ import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
 import { Collection } from '@discordjs/collection';
 import { Time } from '@sapphire/duration';
 import { err, ok, type Result } from '@sapphire/result';
-import { cutText } from '@sapphire/utilities';
+import { cutText, pickRandom } from '@sapphire/utilities';
 import { Json, safeTimedFetch } from '@skyra/safe-fetch';
 import { ButtonStyle, type APIEmbed } from 'discord-api-types/v10';
 
@@ -35,33 +35,87 @@ const RequestInterval = Time.Second * 5.5;
 const MaximumRequestDelay = Time.Second * 20;
 let nextRequestAt = 0;
 
-export async function fetchQuestion(category: number, difficulty: QuestionDifficulty, type: QuestionType): Promise<Result<Question, Error>> {
-	const now = Date.now();
-	const delay = Math.max(nextRequestAt - now, 0);
-	if (delay > MaximumRequestDelay) return err(new Error('There are too many pending requests to OpenTDB'));
+/** OpenTDB returns nothing if it has fewer questions than requested, so smaller batches are tried next. */
+const BatchSizes = [10, 5, 1] as const;
 
-	nextRequestAt = now + delay + RequestInterval;
-	await sleep(delay);
+/** Questions fetched in batches and served from memory, so games don't need a request each. */
+class QuestionPool {
+	private readonly questions: Question[] = [];
+	private batchSizeIndex = 0;
+	private pending: Promise<Result<readonly Question[], Error>> | null = null;
 
-	const url = new URL('https://opentdb.com/api.php');
-	url.searchParams.append('amount', '1');
-	url.searchParams.append('category', category.toString());
-	url.searchParams.append('difficulty', difficulty);
-	url.searchParams.append('type', type);
-	url.searchParams.append('encode', 'url3986');
+	public constructor(
+		private readonly category: number,
+		private readonly difficulty: QuestionDifficulty,
+		private readonly type: QuestionType
+	) {}
 
-	const result = await Json<OpenTDBResult>(safeTimedFetch(url, Time.Second * 5));
-	return result.andThen(({ response_code: code, results }) => {
-		if (code !== 0 || !results?.length) return err(new Error(`OpenTDB returned no questions, with code ${code}`));
+	public async next(): Promise<Result<Question, Error>> {
+		const question = this.questions.pop();
+		if (question) return ok(question);
 
-		const [question] = results;
-		return ok({
-			category: decodeURIComponent(question.category),
-			question: decodeURIComponent(question.question),
-			correctAnswer: decodeURIComponent(question.correct_answer),
-			incorrectAnswers: question.incorrect_answers.map((answer) => decodeURIComponent(answer))
-		});
-	});
+		// Games started at the same time share the request, and its questions if there aren't enough for all of them:
+		this.pending ??= this.fetchBatch();
+		const result = await this.pending;
+		return result.map((batch) => this.questions.pop() ?? pickRandom(batch));
+	}
+
+	private async fetchBatch(): Promise<Result<readonly Question[], Error>> {
+		try {
+			while (true) {
+				const result = await this.request(BatchSizes[this.batchSizeIndex]);
+				if (result.isErr()) return err(result.unwrapErr());
+
+				const { response_code: code, results } = result.unwrap();
+				if (code === 0 && results?.length) {
+					const batch = results.map((result) => parseQuestion(result));
+					this.questions.push(...batch);
+					return ok(batch);
+				}
+
+				if (code !== 1 || this.batchSizeIndex === BatchSizes.length - 1) {
+					return err(new Error(`OpenTDB returned no questions, with code ${code}`));
+				}
+
+				++this.batchSizeIndex;
+			}
+		} finally {
+			this.pending = null;
+		}
+	}
+
+	private async request(amount: number): Promise<Result<OpenTDBResult, Error>> {
+		const now = Date.now();
+		const delay = Math.max(nextRequestAt - now, 0);
+		if (delay > MaximumRequestDelay) return err(new Error('There are too many pending requests to OpenTDB'));
+
+		nextRequestAt = now + delay + RequestInterval;
+		await sleep(delay);
+
+		const url = new URL('https://opentdb.com/api.php');
+		url.searchParams.append('amount', amount.toString());
+		url.searchParams.append('category', this.category.toString());
+		url.searchParams.append('difficulty', this.difficulty);
+		url.searchParams.append('type', this.type);
+		url.searchParams.append('encode', 'url3986');
+
+		return Json<OpenTDBResult>(safeTimedFetch(url, Time.Second * 5));
+	}
+}
+
+const pools = new Collection<string, QuestionPool>();
+
+export async function fetchQuestion(category: number, difficulty: QuestionDifficulty, type: QuestionType) {
+	return pools.ensure(`${category}.${difficulty}.${type}`, () => new QuestionPool(category, difficulty, type)).next();
+}
+
+function parseQuestion(question: OpenTDBQuestion): Question {
+	return {
+		category: decodeURIComponent(question.category),
+		question: decodeURIComponent(question.question),
+		correctAnswer: decodeURIComponent(question.correct_answer),
+		incorrectAnswers: question.incorrect_answers.map((answer) => decodeURIComponent(answer))
+	};
 }
 
 export type QuestionDifficulty = 'easy' | 'hard' | 'medium';
@@ -76,10 +130,12 @@ export interface Question {
 
 interface OpenTDBResult {
 	response_code: number;
-	results?: readonly {
-		category: string;
-		question: string;
-		correct_answer: string;
-		incorrect_answers: readonly string[];
-	}[];
+	results?: readonly OpenTDBQuestion[];
+}
+
+interface OpenTDBQuestion {
+	category: string;
+	question: string;
+	correct_answer: string;
+	incorrect_answers: readonly string[];
 }
