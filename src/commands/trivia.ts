@@ -16,6 +16,7 @@ import {
 } from '#lib/games/trivia';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { shuffle } from '#lib/utilities/array';
+import { logEditError } from '#lib/utilities/discord';
 
 const Root = LanguageKeys.Commands.Trivia;
 
@@ -61,19 +62,29 @@ export class UserCommand extends Command {
 
 		const key = DiscordSnowflake.generate().toString();
 		const game = this.createGame(t, result.unwrap(), difficulty, type);
+		// Somebody can answer before the update resolves, so the game must exist before the question is shown:
 		triviaGames.set(key, game);
+		const update = await response.update({ embeds: [game.embed], components: renderAnswers(key, game) });
+		if (update.isErr()) {
+			triviaGames.delete(key);
+			logEditError('TRIVIA', update);
+			return update;
+		}
+
+		if (!triviaGames.has(key)) return update;
 		game.timer = setTimeout(
 			async () => {
 				triviaGames.delete(key);
-				await response.update({
+				const update = await response.update({
 					content: t(Root.NoAnswer, { answer: escapeMarkdown(game.answers[game.correct]) }),
 					components: renderAnswers(key, game, true)
 				});
+				logEditError('TRIVIA', update);
 			},
 			(options.duration ?? 30) * Time.Second
 		);
 
-		return response.update({ embeds: [game.embed], components: renderAnswers(key, game) });
+		return update;
 	}
 
 	private createGame(t: TFunction, question: Question, difficulty: QuestionDifficulty, type: QuestionType): TriviaGame {
