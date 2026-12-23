@@ -2,7 +2,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { ActionRowBuilder, ButtonBuilder } from '@discordjs/builders';
 import { Collection } from '@discordjs/collection';
 import { Time } from '@sapphire/duration';
-import { err, ok, type Result } from '@sapphire/result';
+import { err, ok, Result } from '@sapphire/result';
 import { cutText, pickRandom } from '@sapphire/utilities';
 import { Json, safeTimedFetch } from '@skyra/safe-fetch';
 import { ButtonStyle, type APIEmbed } from 'discord-api-types/v10';
@@ -99,7 +99,9 @@ class QuestionPool {
 		url.searchParams.append('type', this.type);
 		url.searchParams.append('encode', 'url3986');
 
-		return Json<OpenTDBResult>(safeTimedFetch(url, Time.Second * 5));
+		// It throws if the answer isn't JSON:
+		const result = await Result.fromAsync(() => Json<OpenTDBResult>(safeTimedFetch(url, Time.Second * 5)));
+		return result.mapErr((error) => error as Error);
 	}
 }
 
