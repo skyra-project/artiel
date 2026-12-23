@@ -30049,5 +30049,14 @@
 		"alt": "It's just that it's not on the aerospace licensing exam for Earth, so we never had to learn it.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3341,
+		"date": 1798027200000,
+		"title": "Observatory",
+		"image": "https://imgs.xkcd.com/comics/observatory.png",
+		"alt": "And we keep having to swivel the telescope to avoid the sun. I'm gonna try to switch to the shift with lots of little stars instead of one big one.",
+		"transcript": null,
+		"news": null
 	}
 ]
