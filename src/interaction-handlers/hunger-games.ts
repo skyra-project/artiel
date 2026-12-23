@@ -4,6 +4,7 @@ import { getSupportedLanguageT, getSupportedUserLanguageT } from '@skyra/http-fr
 import { MessageFlags, PermissionFlagsBits } from 'discord-api-types/v10';
 import { getGame, HungerGamesGame } from '#lib/games/hunger-games';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { claim } from '#lib/utilities/claims';
 
 const Root = LanguageKeys.Commands.HungerGames;
 
@@ -16,11 +17,12 @@ export class UserHandler extends InteractionHandler {
 
 	private async handleSelect(interaction: Interactions.MessageComponentUserSelect, hostId: string, autoSkip: boolean) {
 		if (interaction.user.id !== hostId) return this.replyError(interaction, Root.NotHost);
+		if (!claim(interaction.message.id)) return interaction.deferUpdate();
 
 		const tributes = interaction.ids.map((id) => userMention(id));
 		const game = new HungerGamesGame(getSupportedLanguageT(interaction), hostId, tributes, autoSkip);
 		const response = await interaction.update(game.render());
-		game.schedule(response);
+		game.start(response);
 		return response;
 	}
 

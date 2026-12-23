@@ -8,6 +8,7 @@ import type { TFunction } from '@skyra/http-framework-i18n';
 import { ButtonStyle } from 'discord-api-types/v10';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
 import { shuffle } from '#lib/utilities/array';
+import { logEditError } from '#lib/utilities/discord';
 
 const Root = LanguageKeys.Commands.HungerGames;
 
@@ -46,6 +47,7 @@ export class HungerGamesGame {
 	private bloodbath = true;
 	private sun = true;
 	private turn = 0;
+	private ended = false;
 	private timer?: NodeJS.Timeout;
 
 	public constructor(
@@ -55,8 +57,13 @@ export class HungerGamesGame {
 		private readonly autoSkip: boolean
 	) {
 		this.tributes = new Set(shuffle(tributes));
-		games.set(this.key, this);
 		this.proceed();
+	}
+
+	/** Makes the buttons work, called once the first page has been sent. */
+	public start(response: PartialMessage) {
+		games.set(this.key, this);
+		this.schedule(response);
 	}
 
 	/** Advances to the next page, playing the next round if there are none left. */
@@ -86,7 +93,7 @@ export class HungerGamesGame {
 				.setStyle(ButtonStyle.Primary),
 			new ButtonBuilder().setCustomId(`hunger-games.stop.${this.key}.${this.step}`).setLabel(this.t(Root.Stop)).setStyle(ButtonStyle.Danger)
 		);
-		return { content: this.content, components: games.has(this.key) ? [buttons.toJSON()] : [], allowed_mentions: { parse: [] } };
+		return { content: this.content, components: this.ended ? [] : [buttons.toJSON()], allowed_mentions: { parse: [] } };
 	}
 
 	/**
@@ -97,23 +104,36 @@ export class HungerGamesGame {
 	 */
 	public schedule(response: PartialMessage, editableUntil = Date.now() + EditTimeout) {
 		clearTimeout(this.timer);
-		if (!games.has(this.key)) return;
+		if (this.ended) return;
 
 		const delay = this.content.length * ReadingTime;
-		const proceeds = this.autoSkip && Date.now() + delay < editableUntil;
-		this.timer = setTimeout(
-			async () => {
-				if (proceeds) this.proceed();
-				else this.stop();
+		this.timer =
+			this.autoSkip && Date.now() + delay < editableUntil
+				? setTimeout(() => this.skip(response, editableUntil), delay)
+				: setTimeout(() => this.expire(response, editableUntil), IdleTimeout);
+	}
 
-				if (proceeds) this.schedule(response, editableUntil);
-				await response.update(this.render());
-			},
-			proceeds ? delay : IdleTimeout
-		);
+	private async skip(response: PartialMessage, editableUntil: number) {
+		const { timer } = this;
+		this.proceed();
+
+		const result = await response.update(this.render());
+		logEditError('HUNGER GAMES', result);
+
+		// Somebody pressed a button while the message was being edited, which has already scheduled the next page:
+		if (timer !== this.timer) return;
+
+		// If the message can't be edited, the game waits for somebody to press a button:
+		this.schedule(response, result.isOk() ? editableUntil : 0);
+	}
+
+	private async expire(response: PartialMessage, editableUntil: number) {
+		this.stop();
+		if (Date.now() < editableUntil) logEditError('HUNGER GAMES', await response.update(this.render()));
 	}
 
 	private end(content: string) {
+		this.ended = true;
 		clearTimeout(this.timer);
 		games.delete(this.key);
 		this.content = content;

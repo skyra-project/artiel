@@ -25,7 +25,7 @@ export class UserCommand extends Command {
 
 		const game = new HungerGamesGame(getSupportedLanguageT(interaction), interaction.user.id, tributes, autoSkip);
 		const response = await interaction.reply(game.render());
-		game.schedule(response);
+		game.start(response);
 		return response;
 	}
 
