@@ -13,7 +13,8 @@ await init({
 	fallbackLng: 'en-US',
 	returnNull: false,
 	returnEmptyString: false,
-	returnObjects: true
+	returnObjects: true,
+	interpolation: { escapeValue: false, skipOnVariables: true }
 });
 
 const client = new Client();
