@@ -1,7 +1,7 @@
 import type { ImageSize } from '@discordjs/rest';
 import { isNullishOrEmpty } from '@sapphire/utilities';
-import { container, type Interaction } from '@skyra/http-framework';
-import type { APIUser } from 'discord-api-types/v10';
+import { container, type DiscordResult, type Interaction } from '@skyra/http-framework';
+import { RESTJSONErrorCodes, type APIUser } from 'discord-api-types/v10';
 import { BrandingColors } from '#lib/common/constants';
 
 /**
@@ -33,4 +33,12 @@ export function getEmojiData(emoji: string) {
 	if (match === null) return null;
 	const [, animated, name, id] = match;
 	return { animated: Boolean(animated), name, id };
+}
+
+/** Logs the reason a message couldn't be edited, unless it was deleted. */
+export function logEditError(name: string, result: DiscordResult<unknown>) {
+	result.inspectErr((error) => {
+		if ('code' in error && error.code === RESTJSONErrorCodes.UnknownMessage) return;
+		container.logger.error(`[${name}] Failed to edit the message`, error);
+	});
 }
