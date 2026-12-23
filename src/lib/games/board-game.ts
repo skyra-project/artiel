@@ -4,6 +4,7 @@ import { InteractionHandler, type Interactions, type MessageResponseOptions } fr
 import { getSupportedLanguageT, getSupportedUserLanguageT, type TFunction, type TypedFT } from '@skyra/http-framework-i18n';
 import { ButtonStyle, MessageFlags, type APIUser } from 'discord-api-types/v10';
 import { LanguageKeys } from '#lib/i18n/LanguageKeys';
+import { claim } from '#lib/utilities/claims';
 import { random } from '#lib/utilities/utils';
 
 const Root = LanguageKeys.Commands.Games;
@@ -86,6 +87,7 @@ export abstract class BoardGameHandler<Game extends ConnectFour | TicTacToe> ext
 		[challenger, challengee]: ChallengeParameters
 	) {
 		if (interaction.user.id !== challengee) return this.replyError(interaction, Root.NotYourChallenge);
+		if (!claim(interaction.message.id)) return interaction.deferUpdate();
 
 		const t = getSupportedLanguageT(interaction);
 		if (action === 'decline') {
@@ -107,6 +109,8 @@ export abstract class BoardGameHandler<Game extends ConnectFour | TicTacToe> ext
 		const game = this.boardGame.create(board);
 		const turn = getTurn(game, players, interaction.applicationId);
 		if (interaction.user.id !== players[turn]) return this.replyError(interaction, Root.NotYourTurn);
+		// Every button of the same board shares the claim, so only the first one pressed counts:
+		if (!claim(`${interaction.message.id}.${board}`)) return interaction.deferUpdate();
 
 		const depth = rawDepth ? Number(rawDepth) : undefined;
 		const outcome = game.add(Number(move), turn === 0 ? 'human' : 'machine');
