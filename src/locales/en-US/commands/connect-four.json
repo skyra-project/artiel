@@ -1,0 +1,12 @@
+{
+	"name": "connect-four",
+	"description": "Play Connect Four with somebody",
+	"optionsUserName": "user",
+	"optionsUserDescription": "The user to play with, leave it empty to play against me",
+	"optionsDifficultyName": "difficulty",
+	"optionsDifficultyDescription": "How hard I should play, only used when you play against me",
+	"difficultyEasy": "Easy",
+	"difficultyMedium": "Medium",
+	"difficultyHard": "Hard",
+	"challenge": "Dear {{challengee}}, you have been challenged by {{challenger}} in a Connect Four match. Do you accept?"
+}
