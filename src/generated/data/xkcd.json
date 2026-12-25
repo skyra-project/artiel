@@ -30058,5 +30058,14 @@
 		"alt": "And we keep having to swivel the telescope to avoid the sun. I'm gonna try to switch to the shift with lots of little stars instead of one big one.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3342,
+		"date": 1798200000000,
+		"title": "Triple Slit Experiment",
+		"image": "https://imgs.xkcd.com/comics/triple_slit_experiment.png",
+		"alt": "Finally, we can add a third slit to all our tiny experiments and stop having to worry about the stupid wavefunction.",
+		"transcript": null,
+		"news": null
 	}
 ]
