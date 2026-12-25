@@ -1,0 +1,7 @@
+{
+	"name": "tic-tac-toe",
+	"description": "Play Tic-Tac-Toe with somebody",
+	"optionsUserName": "user",
+	"optionsUserDescription": "The user to play with, leave it empty to play against me",
+	"challenge": "Dear {{challengee}}, you have been challenged by {{challenger}} in a Tic-Tac-Toe match. Do you accept?"
+}
