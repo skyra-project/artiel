@@ -33,7 +33,7 @@ export function getGame(key: string) {
 export function parseTributes(input: string) {
 	return input
 		.split(',')
-		.map((name) => escapeMarkdown(cutText(name.trim(), 32)))
+		.map((name) => escapeMarkdown(cutText(name.trim(), 32)).replaceAll('[', '\\['))
 		.filter((name) => name.length > 0);
 }
 
@@ -128,7 +128,7 @@ export class HungerGamesGame {
 	}
 
 	private async expire(response: PartialMessage, editableUntil: number) {
-		this.stop();
+		this.end(this.t(Root.Expired));
 		if (Date.now() < editableUntil) logEditError('HUNGER GAMES', await response.update(this.render()));
 	}
 

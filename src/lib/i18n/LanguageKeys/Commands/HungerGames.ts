@@ -26,6 +26,7 @@ export const HeaderDay = FT<{ turn: number }>('commands/hunger-games:headerDay')
 export const HeaderNight = FT<{ turn: number }>('commands/hunger-games:headerNight');
 export const Deaths = FT<{ count: number }>('commands/hunger-games:deaths');
 export const Stopped = T('commands/hunger-games:stopped');
+export const Expired = T('commands/hunger-games:expired');
 export const Winner = FT<{ winner: string }>('commands/hunger-games:winner');
 
 // Events, `{1}` is the first tribute, and `{1T}` is the first tribute dying

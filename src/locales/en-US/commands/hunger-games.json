@@ -19,6 +19,7 @@
 	"deaths_one": "**{{count}} cannon shot can be heard in the distance.**",
 	"deaths_other": "**{{count}} cannon shots can be heard in the distance.**",
 	"stopped": "Game finished by choice! See you later!",
+	"expired": "The game ended because nobody continued it. See you later!",
 	"winner": "And the winner is... {{winner}}!",
 	"eventsBloodbath": [
 		"{1} grabs a shovel.",
