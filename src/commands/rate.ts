@@ -3,15 +3,12 @@ import { envParseArray } from '@skyra/env-utilities';
 import { Command, RegisterCommand } from '@skyra/http-framework';
 import { applyLocalizedBuilder, getT } from '@skyra/http-framework-i18n';
 import { ApplicationIntegrationType, InteractionContextType } from 'discord-api-types/v10';
-import { LanguageKeys } from '#lib/i18n/LanguageKeys';
-
-const Root = LanguageKeys.Commands.Rate;
 
 @RegisterCommand((builder) =>
-	applyLocalizedBuilder(builder, Root.RootName, Root.RootDescription)
+	applyLocalizedBuilder(builder, 'commands/rate:name', 'commands/rate:description')
 		.setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
 		.setContexts(InteractionContextType.Guild, InteractionContextType.BotDM, InteractionContextType.PrivateChannel)
-		.addStringOption((builder) => applyLocalizedBuilder(builder, Root.OptionsRateableTarget).setRequired(true))
+		.addStringOption((builder) => applyLocalizedBuilder(builder, 'commands/rate:optionsRateableTarget').setRequired(true))
 )
 export class UserCommand extends Command {
 	private readonly oneToTenMap = new Map<number, UtilOneToTenEntry>([
@@ -49,10 +46,10 @@ export class UserCommand extends Command {
 
 		if (this.botRegex.test(rateableThing)) {
 			rate = 100;
-			[ratewaifu, rateableThing] = t(Root.Myself);
+			[ratewaifu, rateableThing] = t('commands/rate:myself', { returnObjects: true });
 		} else if (this.devRegex.test(rateableThing)) {
 			rate = 101;
-			[ratewaifu, rateableThing] = t(Root.MyOwners);
+			[ratewaifu, rateableThing] = t('commands/rate:owners', { returnObjects: true });
 		} else {
 			rateableThing = this.myselfRegex.test(rateableThing)
 				? (interaction.user.global_name ?? interaction.user.username)
@@ -62,8 +59,8 @@ export class UserCommand extends Command {
 			[ratewaifu, rate] = [this.oneToTen((rng / 10) | 0)!.emoji, rng];
 		}
 
-		const content = t(Root.Output, {
-			author: interaction.user.global_name,
+		const content = t('commands/rate:output', {
+			author: interaction.user.global_name ?? interaction.user.username,
 			userToRate: rateableThing,
 			rate,
 			emoji: ratewaifu
