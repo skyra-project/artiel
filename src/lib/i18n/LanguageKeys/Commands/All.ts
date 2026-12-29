@@ -14,4 +14,5 @@ export * as Shibe from '#lib/i18n/LanguageKeys/Commands/Shibe';
 export * as Ship from '#lib/i18n/LanguageKeys/Commands/Ship';
 export * as Sokoban from '#lib/i18n/LanguageKeys/Commands/Sokoban';
 export * as TicTacToe from '#lib/i18n/LanguageKeys/Commands/TicTacToe';
+export * as Trivia from '#lib/i18n/LanguageKeys/Commands/Trivia';
 export * as XKCD from '#lib/i18n/LanguageKeys/Commands/XKCD';
