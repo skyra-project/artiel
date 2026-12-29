@@ -30067,5 +30067,14 @@
 		"alt": "Finally, we can add a third slit to all our tiny experiments and stop having to worry about the stupid wavefunction.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3343,
+		"date": 1798459200000,
+		"title": "Leap Seconds",
+		"image": "https://imgs.xkcd.com/comics/leap_seconds.png",
+		"alt": "Authorities are planning to mitigate the damage by adding extra leap days; after February 394th, 2028, we'll be back on schedule.",
+		"transcript": null,
+		"news": null
 	}
 ]
