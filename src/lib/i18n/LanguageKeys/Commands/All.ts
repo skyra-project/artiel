@@ -1,5 +1,6 @@
 export * as Bunny from '#lib/i18n/LanguageKeys/Commands/Bunny';
 export * as Cat from '#lib/i18n/LanguageKeys/Commands/Cat';
+export * as ConnectFour from '#lib/i18n/LanguageKeys/Commands/ConnectFour';
 export * as Dice from '#lib/i18n/LanguageKeys/Commands/Dice';
 export * as Dog from '#lib/i18n/LanguageKeys/Commands/Dog';
 export * as Feed from '#lib/i18n/LanguageKeys/Commands/Feed';
