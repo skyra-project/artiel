@@ -6,6 +6,7 @@ export * as Dog from '#lib/i18n/LanguageKeys/Commands/Dog';
 export * as Feed from '#lib/i18n/LanguageKeys/Commands/Feed';
 export * as Fox from '#lib/i18n/LanguageKeys/Commands/Fox';
 export * as Games from '#lib/i18n/LanguageKeys/Commands/Games';
+export * as HungerGames from '#lib/i18n/LanguageKeys/Commands/HungerGames';
 export * as Love from '#lib/i18n/LanguageKeys/Commands/Love';
 export * as Meme from '#lib/i18n/LanguageKeys/Commands/Meme';
 export * as Pop from '#lib/i18n/LanguageKeys/Commands/Pop';
