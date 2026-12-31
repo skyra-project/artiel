@@ -30076,5 +30076,14 @@
 		"alt": "Authorities are planning to mitigate the damage by adding extra leap days; after February 394th, 2028, we'll be back on schedule.",
 		"transcript": null,
 		"news": null
+	},
+	{
+		"id": 3344,
+		"date": 1798632000000,
+		"title": "Full Control",
+		"image": "https://imgs.xkcd.com/comics/full_control.png",
+		"alt": "Unfortunately, the correlation was exactly zero; the field of statistics is grappling with the news that the null hypothesis is correct after all.",
+		"transcript": null,
+		"news": null
 	}
 ]
